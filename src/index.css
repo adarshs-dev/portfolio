@@ -1,12 +1,6 @@
 @import "tailwindcss";
 
-/* Smooth Scroll Behavior */
-
-
-
-
-
-/* @plugin "tailwindcss-animate";
+@plugin "tailwindcss-animate";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -119,11 +113,8 @@
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-[#030303] text-gray-200 antialiased selection:bg-purple-500/30 selection:text-white;
+    font-family: 'Outfit', sans-serif;
   }
 }
- */

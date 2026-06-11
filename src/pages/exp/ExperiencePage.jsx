@@ -56,12 +56,12 @@ useEffect(() => {
   return (
 
     <>
-    <div className="min-h-screen bg-white py-16 px-8">
+    <div className="min-h-screen py-16 px-8">
       <div className="max-w-6xl mx-auto">
         {/* Page Header */}
         <div ref={headerRef}
   className="text-center mb-16 scroll-hidden">
-          <h2 className="text-6xl font-black text-gray-800 mb-4">
+          <h2 className="text-6xl font-black mb-4">
             WORK <span className="text-yellow-500">EXPERIENCE</span>
           </h2>
           <div className="w-24 h-1 bg-yellow-500 mx-auto mb-6"></div>
@@ -91,7 +91,7 @@ useEffect(() => {
                   {/* Timeline Dot */}
                   <div className="absolute left-3 top-2 w-6 h-6 bg-yellow-500 rounded-full border-4 border-white shadow-lg"></div>
                   
-                  <div className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all border-l-4 border-yellow-500">
+                  <div className="bg-[#111] p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all border-l-4 border-yellow-500">
                     <div className="flex items-center gap-3 mb-3">
                       <Calendar className="text-yellow-500" size={20} />
                       <span className="text-yellow-500 font-bold">{exp.year}</span>

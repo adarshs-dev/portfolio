@@ -162,12 +162,12 @@ export default function Portfolio() {
                 </h2>
 
                 <div className="mx-auto md:mx-0 w-48 sm:w-64 lg:w-96 h-1.5 bg-yellow-500 mb-6 fade-in"></div>
-                <p className="text-base font-semibold text-gray-800 tracking-wider fade-in">
+                <p className="text-base font-semibold text-white tracking-wider fade-in">
                   FULL STACK DEVELOPER / WEB DESIGNER
                 </p>
               </div>
 
-              <p className="text-gray-700 text-base leading-relaxed max-w-lg mx-auto md:mx-0 fade-in">
+              <p className="text-white text-base leading-relaxed max-w-lg mx-auto md:mx-0 fade-in">
                 A passionate MERN Stack Developer who loves building modern, user-friendly web applications. I focus on writing clean, efficient code and creating engaging digital experiences. With a deep interest in technology and problem-solving, I'm always learning new tools and frameworks to improve my craft and deliver creative, impactful solutions that make a difference.
               </p>
             </div>

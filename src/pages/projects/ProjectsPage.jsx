@@ -61,13 +61,25 @@ const cardRefs = useRef([]);
   ];
 
   const categories = [
+    {id: 'all', name: 'All', count: projects.length},
     { id: 'web', name: 'Web Apps', count: projects.filter(p => p.category === 'web').length },
     { id: 'mobile', name: 'Mobile', count: projects.filter(p => p.category === 'mobile').length },
     { id: 'app', name: 'Applications', count: projects.filter(p => p.category === 'app').length },
     { id: 'design', name: 'Design', count: projects.filter(p => p.category === 'design').length },
   ];
 
-
+  const filteredProjects = projects.filter(project => {
+    const matchesFilter = activeFilter === 'all' || project.category === activeFilter;
+    const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                          project.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                          project.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
+    return matchesFilter && matchesSearch;
+  });
+  
+  const featuredProjects = projects.filter(p => p.featured);
+  
+  cardRefs.current = [];
+  
   useEffect(() => {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -86,22 +98,13 @@ const cardRefs = useRef([]);
     if (card) {
       setTimeout(() => {
         observer.observe(card);
-      }, index * 120); // stagger effect
+      }, index * 120);
     }
   });
 
   return () => observer.disconnect();
-}, []);
+}, [filteredProjects]); // ← was empty [], now watches filtered results
 
-  const filteredProjects = projects.filter(project => {
-    const matchesFilter = activeFilter === 'all' || project.category === activeFilter;
-    const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          project.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          project.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
-    return matchesFilter && matchesSearch;
-  });
-
-  const featuredProjects = projects.filter(p => p.featured);
 
   return (
     <>
@@ -113,14 +116,15 @@ const cardRefs = useRef([]);
         {/* Header Section */}
         <div className="text-center mb-16">
          
-          <h1 className="text-6xl font-black text-gray-800 mb-4">Projects....</h1>
+          <h1 className="text-5xl font-black mb-4">Projects....</h1>
+                      <div className="w-24 h-1.5 bg-yellow-500 mx-auto rounded-full mb-6"></div>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             A curated collection of my recent work spanning web development, mobile apps, and design projects.
           </p>
         </div>
 
         {/* Search and Filter Bar */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 mb-12">
+        <div className="bg-[#112] rounded-2xl shadow-lg p-6 mb-12">
           <div className="flex items-center gap-4">
             {/* Search */}
             <div className="flex-1 relative">
@@ -143,7 +147,7 @@ const cardRefs = useRef([]);
                   className={`px-5 py-3 rounded-xl font-semibold text-sm transition-all whitespace-nowrap ${
                     activeFilter === category.id
                       ? 'bg-black text-white shadow-lg'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                      : 'bg-gray-300 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
                   {category.name} <span className="text-xs opacity-75">({category.count})</span>
@@ -165,7 +169,7 @@ const cardRefs = useRef([]);
                 <div
                   key={project.id}
                   ref={(el) => (cardRefs.current[project.id + 10] = el)}
-                  className="group bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-2 scroll-hidden"
+                  className="group bg-[#111] rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-2 scroll-hidden"
                 >
                   <div className="relative h-80 overflow-hidden">
                     <img
@@ -193,8 +197,8 @@ const cardRefs = useRef([]);
                       <Calendar size={16} className="text-purple-600" />
                       <span className="text-sm font-semibold text-purple-600">{project.year}</span>
                     </div>
-                    <h3 className="text-2xl font-black text-gray-800 mb-3">{project.title}</h3>
-                    <p className="text-sm text-gray-600 leading-relaxed mb-4">{project.description}</p>
+                    <h3 className="text-2xl font-black text-gray-300 mb-3">{project.title}</h3>
+                    <p className="text-sm text-gray-400 leading-relaxed mb-4">{project.description}</p>
                     <div className="flex flex-wrap gap-2">
                       {project.tags.map((tag, i) => (
                         <span
@@ -231,10 +235,11 @@ const cardRefs = useRef([]);
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {filteredProjects.map((project) => (
+              {filteredProjects.map((project, index) => (
                 <div
                   key={project.id}
-                  className="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-2"
+                  ref={(el) => (cardRefs.current[index] = el)}
+                  className="group bg-[#111] rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-2"
                 >
                   <div className="relative h-56 overflow-hidden">
                     <img
@@ -261,8 +266,8 @@ const cardRefs = useRef([]);
                         </span>
                       )}
                     </div>
-                    <h3 className="text-xl font-black text-gray-800 mb-2">{project.title}</h3>
-                    <p className="text-xs text-gray-600 leading-relaxed mb-4 line-clamp-2">{project.description}</p>
+                    <h3 className="text-xl font-black text-gray-300 mb-2">{project.title}</h3>
+                    <p className="text-xs text-gray-400 leading-relaxed mb-4 line-clamp-2">{project.description}</p>
                     <div className="flex flex-wrap gap-1">
                       {project.tags.slice(0, 4).map((tag, i) => (
                         <span

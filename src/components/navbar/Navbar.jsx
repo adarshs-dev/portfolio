@@ -23,7 +23,7 @@ export default function Navbar() {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white shadow-lg' : 'bg-transparent'
+      isScrolled ? 'bg-[#111] shadow-lg' : 'bg-transparent'
     }`}>
       <div className="max-w-7xl mx-auto px-6 lg:px-5">
         <div className="flex items-center justify-between h-20">
@@ -31,11 +31,9 @@ export default function Navbar() {
           <div className="relative">
             <div className="flex items-center space-x-2">
               <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center transform rotate-45">
-                <span className="text-white font-bold text-xl transform -rotate-45">A</span>
+                <span className="text-white font-bold text-3xl transform -rotate-45">A</span>
               </div>
               <div>
-                <h1 className="text-xl font-extrabold text-gray-900 leading-none">DARSH</h1>
-                <div className="w-16 h-0.5 bg-yellow-500"></div>
               </div>
             </div>
           </div>
@@ -50,7 +48,7 @@ export default function Navbar() {
                 className={`relative px-5 py-2 text-sm font-semibold tracking-wider transition-all duration-300 group ${
                   activeSection === item.name.toLowerCase()
                     ? 'text-yellow-500'
-                    : 'text-gray-700 hover:text-yellow-500'
+                    : 'text-gray-100 hover:text-yellow-500'
                 }`}
               >
                 {item.name}
@@ -67,7 +65,7 @@ export default function Navbar() {
           <div className="hidden lg:block">
             <a
               href="#contact"
-              className="relative px-8 py-3 bg-black text-white font-semibold text-sm rounded-full overflow-hidden group"
+              className="relative px-8 py-3 bg-gray-800 text-white font-semibold text-sm rounded-full overflow-hidden group"
             >
               <a href='#contact' className="relative z-10">LET'S TALK</a>
               <span className="absolute inset-0 bg-linear-to-r from-yellow-400 to-orange-500 transform scale-x-0 rounded-4xl group-hover:scale-x-105 transition-transform duration-300 origin-left"></span>

@@ -21,6 +21,7 @@ export default function ContactPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setLoading(true);
 
     emailjs.send(
       'service_rw1zmzs',
@@ -45,9 +46,10 @@ setFormData({
 .catch((error) => {
   console.error(error);
     alert('Failed to send message. Please try again.');
-});
-
-
+})
+.finally(() => {
+  setLoading(false);
+})
   };
 
   const contactMethods = [
@@ -87,7 +89,7 @@ setFormData({
   ];
 
   return (
-    <div id='contact' className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-yellow-50  px-6">
+    <div id='contact' className="min-h-screen  px-6">
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}
         <div className="text-center mb-20">
@@ -110,14 +112,14 @@ setFormData({
             <a
               key={i}
               href={method.link}
-              className="group relative bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden hover:-translate-y-2"
+              className="group relative bg-[#111] p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden hover:-translate-y-2"
             >
               <div className={`absolute inset-0 bg-linear-to-br ${method.color} opacity-0 group-hover:opacity-10 transition-opacity`}></div>
               <div className={`w-16 h-16 bg-linear-to-br ${method.color} rounded-2xl flex items-center justify-center mb-6 transform group-hover:scale-110 group-hover:rotate-6 transition-all`}>
                 <method.icon className="text-white" size={28} />
               </div>
-              <h3 className="text-lg font-bold mb-2 text-gray-800">{method.title}</h3>
-              <p className="text-gray-600 text-sm">{method.description}</p>
+              <h3 className="text-lg font-bold mb-2 text-gray-300">{method.title}</h3>
+              <p className="text-sm">{method.description}</p>
             </a>
           ))}
         </div>
@@ -126,7 +128,7 @@ setFormData({
         <div className="grid lg:grid-cols-5 gap-12 mb-20">
           {/* Contact Form - Takes 3 columns */}
           <div className="lg:col-span-3">
-            <div className="bg-white rounded-3xl shadow-xl p-10">
+            <div className="bg-[#111] rounded-3xl shadow-xl p-10">
               <div className="flex items-center gap-3 mb-8">
                 <div className="w-10 h-10 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full"></div>
                 <h2 className="text-3xl font-bold">Send a Message</h2>
@@ -135,54 +137,54 @@ setFormData({
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2 ml-1">FULL NAME</label>
+                    <label className="block text-sm font-bold text-gray-200 mb-2 ml-1">FULL NAME</label>
                     <input
                       type="text"
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="John Doe"
-                      className="w-full px-6 py-4 bg-gray-50 border-2 border-transparent rounded-xl focus:bg-white focus:border-yellow-400 focus:outline-none transition-all"
+                      className="w-full px-6 py-4 bg-gray-900 border-2 border-transparent rounded-xl focus:bg-gray-500 focus:border-yellow-400 focus:outline-none transition-all"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2 ml-1">EMAIL ADDRESS</label>
+                    <label className="block text-sm font-bold text-gray-200 mb-2 ml-1">EMAIL ADDRESS</label>
                     <input
                       type="email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="john@example.com"
-                      className="w-full px-6 py-4 bg-gray-50 border-2 border-transparent rounded-xl focus:bg-white focus:border-yellow-400 focus:outline-none transition-all"
+                                            className="w-full px-6 py-4 bg-gray-900 border-2 border-transparent rounded-xl focus:bg-gray-500 focus:border-yellow-400 focus:outline-none transition-all"
                       required
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2 ml-1">SUBJECT</label>
+                  <label className="block text-sm font-bold text-gray-200 mb-2 ml-1">SUBJECT</label>
                   <input
                     type="text"
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
                     placeholder="What's this about?"
-                    className="w-full px-6 py-4 bg-gray-50 border-2 border-transparent rounded-xl focus:bg-white focus:border-yellow-400 focus:outline-none transition-all"
+                                           className="w-full px-6 py-4 bg-gray-900 border-2 border-transparent rounded-xl focus:bg-gray-500 focus:border-yellow-400 focus:outline-none transition-all"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2 ml-1">MESSAGE</label>
+                  <label className="block text-sm font-bold text-gray-200 mb-2 ml-1">MESSAGE</label>
                   <textarea
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell me about your project..."
                     rows="6"
-                    className="w-full px-6 py-4 bg-gray-50 border-2 border-transparent rounded-xl focus:bg-white focus:border-yellow-400 focus:outline-none transition-all resize-none"
+                                          className="w-full px-6 py-4 bg-gray-900 border-2 border-transparent rounded-xl focus:bg-gray-500 focus:border-yellow-400 focus:outline-none transition-all"
                     required
                   ></textarea>
                 </div>
@@ -202,14 +204,14 @@ setFormData({
           {/* Sidebar - Takes 2 columns */}
           <div className="lg:col-span-2 space-y-8">
             {/* Social Media */}
-            <div className="bg-white rounded-3xl p-8 shadow-xl">
+            <div className="bg-[#111] rounded-3xl p-8 shadow-xl">
               <h3 className="text-2xl font-bold mb-6">Follow Me</h3>
               <div className="grid grid-cols-5 gap-3">
                 {socialLinks.map((social, i) => (
                   <a
                     key={i}
                     href={social.link}
-                    className={`aspect-square bg-gray-100 rounded-xl flex items-center justify-center text-gray-700 ${social.color} transition-all hover:text-white hover:scale-110`}
+                    className={`aspect-square bg-gray-300 rounded-xl flex items-center justify-center text-gray-700 ${social.color} transition-all hover:text-white hover:scale-110`}
                     title={social.label}
                   >
                     <social.icon size={25} />
@@ -219,13 +221,13 @@ setFormData({
             </div>
 
             {/* Availability */}
-            <div className="bg-white rounded-3xl p-8 shadow-xl">
+            <div className="bg-[#111] rounded-3xl p-8 shadow-xl">
               <h3 className="text-2xl font-bold mb-4">Availability</h3>
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                 <span className="font-semibold text-green-600">Available for projects</span>
               </div>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-gray-400 text-sm leading-relaxed">
                 Currently accepting new freelance projects and collaborations. Response time: 24-48 hours.
               </p>
             </div>
